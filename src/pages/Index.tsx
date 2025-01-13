@@ -46,8 +46,8 @@ const Index = () => {
       .filter((word) => !selectedWords.includes(word.id))
       .map((word) => word.id);
 
+    // Get the first 5 unselected words instead of random ones
     const wordsToAdd = unselectedWords
-      .sort(() => Math.random() - 0.5)
       .slice(0, Math.min(5, 15 - selectedWords.length));
 
     if (wordsToAdd.length === 0) {
@@ -86,7 +86,7 @@ const Index = () => {
                   variant="outline"
                   className="ml-4"
                 >
-                  Add 5 Random Words
+                  Add Next 5 Words
                 </Button>
               </div>
             </div>
