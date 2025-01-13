@@ -1,28 +1,7 @@
 import { useState } from "react";
 import { SessionSetup } from "@/components/SessionSetup";
 import { WordList } from "@/components/WordList";
-
-// Mock HSK data - we'll replace this with actual data later
-const mockWords = [
-  {
-    id: "1",
-    chinese: "你好",
-    pinyin: "nǐ hǎo",
-    english: "hello",
-  },
-  {
-    id: "2",
-    chinese: "谢谢",
-    pinyin: "xiè xie",
-    english: "thank you",
-  },
-  {
-    id: "3",
-    chinese: "再见",
-    pinyin: "zài jiàn",
-    english: "goodbye",
-  },
-];
+import { hskVocabulary } from "@/data/hskVocabulary";
 
 const Index = () => {
   const [participantName, setParticipantName] = useState<string>("");
@@ -62,7 +41,7 @@ const Index = () => {
               </p>
             </div>
             <WordList
-              words={mockWords}
+              words={hskVocabulary}
               selectedWords={selectedWords}
               onSelectWord={handleSelectWord}
             />

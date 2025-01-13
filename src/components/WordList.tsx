@@ -1,14 +1,8 @@
 import { WordCard } from "./WordCard";
-
-interface Word {
-  id: string;
-  chinese: string;
-  pinyin: string;
-  english: string;
-}
+import { HskWord } from "@/data/hskVocabulary";
 
 interface WordListProps {
-  words: Word[];
+  words: HskWord[];
   selectedWords: string[];
   onSelectWord: (wordId: string) => void;
 }
