@@ -2,11 +2,14 @@ import { useState } from "react";
 import { SessionSetup } from "@/components/SessionSetup";
 import { WordList } from "@/components/WordList";
 import { hskVocabulary } from "@/data/hskVocabulary";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
 
 const Index = () => {
   const [participantName, setParticipantName] = useState<string>("");
   const [selectedWords, setSelectedWords] = useState<string[]>([]);
   const [sessionStarted, setSessionStarted] = useState(false);
+  const { toast } = useToast();
 
   const handleStartSession = (name: string) => {
     setParticipantName(name);
@@ -15,7 +18,11 @@ const Index = () => {
 
   const handleSelectWord = (wordId: string) => {
     if (selectedWords.length >= 15 && !selectedWords.includes(wordId)) {
-      alert("You can only select up to 15 words per session");
+      toast({
+        title: "Selection limit reached",
+        description: "You can only select up to 15 words per session",
+        variant: "destructive",
+      });
       return;
     }
     setSelectedWords((prev) =>
@@ -23,6 +30,40 @@ const Index = () => {
         ? prev.filter((id) => id !== wordId)
         : [...prev, wordId]
     );
+  };
+
+  const handleBulkSelect = () => {
+    if (selectedWords.length >= 15) {
+      toast({
+        title: "Selection limit reached",
+        description: "You can only select up to 15 words per session",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const unselectedWords = hskVocabulary
+      .filter((word) => !selectedWords.includes(word.id))
+      .map((word) => word.id);
+
+    const wordsToAdd = unselectedWords
+      .sort(() => Math.random() - 0.5)
+      .slice(0, Math.min(5, 15 - selectedWords.length));
+
+    if (wordsToAdd.length === 0) {
+      toast({
+        title: "No more words available",
+        description: "There are no more unselected words to add",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setSelectedWords((prev) => [...prev, ...wordsToAdd]);
+    toast({
+      title: "Words added",
+      description: `Added ${wordsToAdd.length} new words to your selection`,
+    });
   };
 
   return (
@@ -36,9 +77,18 @@ const Index = () => {
               <h1 className="text-2xl font-bold">
                 Session with {participantName}
               </h1>
-              <p className="text-gray-600">
-                Selected words: {selectedWords.length}/15
-              </p>
+              <div className="flex items-center justify-between mt-2">
+                <p className="text-gray-600">
+                  Selected words: {selectedWords.length}/15
+                </p>
+                <Button 
+                  onClick={handleBulkSelect}
+                  variant="outline"
+                  className="ml-4"
+                >
+                  Add 5 Random Words
+                </Button>
+              </div>
             </div>
             <WordList
               words={hskVocabulary}
