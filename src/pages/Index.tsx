@@ -66,28 +66,45 @@ const Index = () => {
     });
   };
 
+  const progress = (selectedWords.length / 15) * 100;
+
   return (
-    <div className="min-h-screen bg-muted">
-      <div className="container py-8">
+    <div className="min-h-screen">
+      <div className="container py-8 max-w-5xl">
         {!sessionStarted ? (
           <SessionSetup onStart={handleStartSession} />
         ) : (
-          <div className="space-y-6">
-            <div className="bg-white p-4 rounded-lg shadow-sm">
-              <h1 className="text-2xl font-bold">
-                Session with {participantName}
-              </h1>
-              <div className="flex items-center justify-between mt-2">
-                <p className="text-gray-600">
-                  Selected words: {selectedWords.length}/15
-                </p>
-                <Button 
+          <div className="space-y-6 animate-fade-in">
+            <div className="bg-card/80 backdrop-blur-xl p-6 rounded-2xl shadow-card border border-border/50">
+              <div className="flex items-start justify-between gap-4 flex-wrap">
+                <div>
+                  <div className="text-xs font-semibold text-primary/80 tracking-wider uppercase mb-1">
+                    Active Session
+                  </div>
+                  <h1 className="text-3xl font-extrabold tracking-tight">
+                    {participantName}
+                  </h1>
+                </div>
+                <Button
                   onClick={handleBulkSelect}
-                  variant="outline"
-                  className="ml-4"
+                  className="rounded-xl bg-gradient-primary hover:shadow-glow transition-all font-semibold"
                 >
-                  Add Next 5 Words
+                  + Add Next 5 Words
                 </Button>
+              </div>
+              <div className="mt-5">
+                <div className="flex justify-between text-sm mb-2">
+                  <span className="text-muted-foreground">Selection progress</span>
+                  <span className="font-semibold text-foreground">
+                    {selectedWords.length} <span className="text-muted-foreground">/ 15</span>
+                  </span>
+                </div>
+                <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-primary rounded-full transition-all duration-500"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
               </div>
             </div>
             <WordList

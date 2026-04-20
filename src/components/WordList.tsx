@@ -9,7 +9,7 @@ interface WordListProps {
 
 export function WordList({ words, selectedWords, onSelectWord }: WordListProps) {
   return (
-    <div className="space-y-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fade-in">
       {words.map((word) => (
         <WordCard
           key={word.id}

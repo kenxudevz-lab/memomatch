@@ -1,4 +1,4 @@
-import { Smile, Plus, Book, Heart } from "lucide-react";
+import { Plus, Book, Heart, Volume2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface WordCardProps {
@@ -23,35 +23,53 @@ export function WordCard({
   return (
     <div
       className={cn(
-        "p-4 bg-white rounded-lg shadow-sm border transition-all",
-        isSelected && "border-l-4 border-l-primary",
+        "group relative p-5 bg-card rounded-2xl border border-border/60 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all duration-300",
+        isSelected && "ring-2 ring-primary/40 border-primary/30 bg-gradient-soft shadow-glow",
         className
       )}
     >
-      <div className="flex justify-between items-start">
-        <div className="space-y-1">
-          <div className="text-sm text-gray-500">{pinyin}</div>
-          <div className="text-2xl font-bold">{word}</div>
-          <div className="text-gray-600">{english}</div>
+      {isSelected && (
+        <div className="absolute -top-2 -right-2 h-7 w-7 rounded-full bg-gradient-primary flex items-center justify-center shadow-glow">
+          <Check className="h-4 w-4 text-primary-foreground" strokeWidth={3} />
         </div>
-        <div className="flex space-x-2">
+      )}
+      <div className="flex justify-between items-start gap-4">
+        <div className="space-y-1.5 flex-1 min-w-0">
+          <div className="text-xs font-medium text-primary/80 tracking-wider uppercase">{pinyin}</div>
+          <div className="text-3xl font-bold font-chinese text-foreground leading-tight">{word}</div>
+          <div className="text-sm text-muted-foreground">{english}</div>
+        </div>
+        <div className="flex items-center gap-1">
           <button
             onClick={onToggleFavorite}
-            className="p-1 hover:text-primary transition-colors"
+            className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+            aria-label="Favorite"
           >
-            <Heart className="h-5 w-5" />
+            <Heart className="h-4 w-4" />
+          </button>
+          <button
+            className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent transition-colors"
+            aria-label="Pronounce"
+          >
+            <Volume2 className="h-4 w-4" />
+          </button>
+          <button
+            className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent transition-colors"
+            aria-label="Dictionary"
+          >
+            <Book className="h-4 w-4" />
           </button>
           <button
             onClick={onAddToList}
-            className="p-1 hover:text-primary transition-colors"
+            className={cn(
+              "p-2 rounded-lg transition-colors",
+              isSelected
+                ? "text-primary bg-accent"
+                : "text-muted-foreground hover:text-primary hover:bg-accent"
+            )}
+            aria-label="Add to list"
           >
-            <Plus className="h-5 w-5" />
-          </button>
-          <button className="p-1 hover:text-primary transition-colors">
-            <Book className="h-5 w-5" />
-          </button>
-          <button className="p-1 hover:text-primary transition-colors">
-            <Smile className="h-5 w-5" />
+            <Plus className="h-4 w-4" />
           </button>
         </div>
       </div>
